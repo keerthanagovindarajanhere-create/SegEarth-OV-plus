@@ -11,3 +11,10 @@
 
 Not yet run: Potsdam, Vaihingen (download link dead), UAVid, iSAID.
 CLIP/MaskCLIP/SCLIP use ignore_residual=False; ClearCLIP/GEM/SegEarth-OV use the repo default (True).
+
+## Tune reference (SegEarth-OV, OEM tune split, 300 train images, seed 0)
+mIoU 38.71 | aAcc 52.37 | mAcc 58.60
+
+| background | bareland | grass | pavement | road | tree | water | cropland | building |
+|---|---|---|---|---|---|---|---|---|
+| 60.26 | 21.34 | 24.27 | 21.14 | 21.30 | 51.90 | 61.54 | 44.03 | 42.59 |
