@@ -29,7 +29,7 @@ class SegEarthSegmentation(BaseSegmentor):
                  name_path,
                  device=torch.device('cuda'),
                  ignore_residual=True,
-                 prob_thd=0.0,
+                 prob_thd=0.0, cls_agg='max',
                  logit_scale=50,
                  slide_stride=112,
                  slide_crop=224,
@@ -153,6 +153,7 @@ class SegEarthSegmentation(BaseSegmentor):
         self.ignore_residual = ignore_residual
         self.logit_scale = logit_scale
         self.prob_thd = prob_thd
+        self.cls_agg = cls_agg
         self.slide_stride = slide_stride
         self.slide_crop = slide_crop
 
@@ -312,7 +313,7 @@ class SegEarthSegmentation(BaseSegmentor):
                 seg_logits = seg_logits.unsqueeze(0)
                 cls_index = nn.functional.one_hot(self.query_idx)
                 cls_index = cls_index.T.view(num_cls, num_queries, 1, 1)
-                seg_logits = (seg_logits * cls_index).max(1)[0]
+                seg_logits = (seg_logits * cls_index).sum(1) if self.cls_agg == 'sum' else (seg_logits * cls_index).max(1)[0]
 
             seg_pred = seg_logits.argmax(0, keepdim=True)
             seg_pred[seg_logits.max(0, keepdim=True)[0] < self.prob_thd] = self.bg_idx
