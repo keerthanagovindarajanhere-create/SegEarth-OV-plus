@@ -1,0 +1,9 @@
+background
+bareland,barren,bare soil,sand,dirt
+grass
+pavement
+road
+tree,forest
+water,river,lake,pond
+cropland
+building,roof,house
