@@ -18,3 +18,11 @@ mIoU 38.71 | aAcc 52.37 | mAcc 58.60
 | background | bareland | grass | pavement | road | tree | water | cropland | building |
 |---|---|---|---|---|---|---|---|---|
 | 60.26 | 21.34 | 24.27 | 21.14 | 21.30 | 51.90 | 61.54 | 44.03 | 42.59 |
+
+## Day 2: prompt grid on OEM tune split (300 imgs, ref 38.71)
+| names \ templates | openai | rs | both |
+|---|---|---|---|
+| v0 (original) | 38.71 | 30.10 | 37.84 |
+| v1 (+1 synonym) | 38.73 | 30.12 | 37.95 |
+| v2 (many synonyms) | 31.33 | 27.75 | 30.99 |
+Decision: keep v0 + openai (no gain > noise). RS templates and long synonym lists hurt.
