@@ -1,0 +1,9 @@
+background
+bareland,barren,bare soil,sand,dirt
+rangeland,grass,grassland,meadow,shrubland
+developed space,pavement,parking lot,concrete,paved area
+road,street,highway
+tree,forest,woodland
+water,river,lake,pond
+agriculture land,cropland,farmland,agricultural field
+building,roof,house,rooftop

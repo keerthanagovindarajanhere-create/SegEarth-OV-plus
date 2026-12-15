@@ -1,0 +1,9 @@
+background
+bareland,barren
+rangeland,grass
+developed space,pavement
+road
+tree,forest
+water,river
+agriculture land,cropland
+building,roof,house
