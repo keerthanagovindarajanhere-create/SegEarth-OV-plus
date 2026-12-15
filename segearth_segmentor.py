@@ -5,6 +5,7 @@ import sys
 sys.path.append("..")
 
 from prompts.imagenet_template import *
+from prompts.rs_template import rs_template
 
 from mmseg.models.segmentors import BaseSegmentor
 from mmseg.models.data_preprocessor import SegDataPreProcessor
@@ -34,6 +35,7 @@ class SegEarthSegmentation(BaseSegmentor):
                  slide_crop=224,
                  cls_token_lambda=0,
                  bg_idx=0,
+                 template_set='openai',
                  feature_up=True,
                  feature_up_cfg=dict(
                      model_name='jbu_one',
@@ -126,18 +128,20 @@ class SegEarthSegmentation(BaseSegmentor):
         self.num_classes = max(self.query_idx) + 1
         self.query_idx = torch.Tensor(self.query_idx).to(torch.int64).to(device)
 
+        templates = {'openai': openai_imagenet_template, 'rs': rs_template,
+                     'both': openai_imagenet_template + rs_template}[template_set]
         query_features = []
         with torch.no_grad(): # sub_imagenet_template, openai_imagenet_template
             for qw in query_words:
                 if self.clip_type == 'BLIP':
-                    query =self.net.tokenizer([temp(qw) for temp in openai_imagenet_template], padding='max_length',
+                    query =self.net.tokenizer([temp(qw) for temp in templates], padding='max_length',
                                            truncation=True, max_length=35,
                                            return_tensors="pt").to(device)
                     text_output = self.net.text_encoder(query.input_ids, attention_mask=query.attention_mask,
                                                         mode='text')
                     feature = F.normalize(self.net.text_proj(text_output.last_hidden_state[:, 0, :]))
                 else:
-                    query = self.tokenizer([temp(qw) for temp in openai_imagenet_template]).to(device)
+                    query = self.tokenizer([temp(qw) for temp in templates]).to(device)
                     feature = self.net.encode_text(query)
                     feature /= feature.norm(dim=-1, keepdim=True)
                 feature = feature.mean(dim=0)
